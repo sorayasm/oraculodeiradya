@@ -11,10 +11,10 @@ const options=[
  {id:'moon',title:'Cuatro lunas',desc:'Un ciclo completo',roles:['Lo que nace','Lo que crece','Lo que se revela','Lo que sueltas']},
  {id:'cross',title:'La cruz',desc:'Cinco perspectivas',roles:['Estado actual','Mundo exterior','Pensamientos','Acciones','Sentido profundo']}
 ];
+const CARD_IMAGES = {"1-27":"./assets/cards/luna-nueva.webp","1-318":"./assets/cards/luna-creciente.webp","1-607":"./assets/cards/luna-llena.webp","1-893":"./assets/cards/luna-menguante.webp","1-1179":"./assets/cards/sol.webp","1-1469":"./assets/cards/tierra.webp","2-26":"./assets/cards/agua.webp","2-318":"./assets/cards/fuego.webp","2-606":"./assets/cards/aire.webp","2-891":"./assets/cards/rio.webp","2-1177":"./assets/cards/mar.webp","2-1465":"./assets/cards/tormenta.webp","3-27":"./assets/cards/lago.webp","3-318":"./assets/cards/oceano.webp","3-606":"./assets/cards/la-muerte.webp","3-893":"./assets/cards/vida.webp","3-1178":"./assets/cards/clan.webp","3-1469":"./assets/cards/guerra.webp","4-13":"./assets/cards/caminos.webp","4-365":"./assets/cards/montanas.webp","4-716":"./assets/cards/estrellas.webp","4-1067":"./assets/cards/el-astral.webp","4-1416":"./assets/cards/reverso.webp"};
 function face(sprite,label='Carta del oráculo'){
- const {sheet,x,y,w,h}=sprite;
- const px=x/(1774-w)*100,py=y/(887-h)*100;
- return '<span class="card-face" role="img" aria-label="'+esc(label)+'" style="--ratio:'+w+'/'+h+';--image:url(./assets/lamina-'+sheet+'.png);--size:'+(1774/w*100)+'% '+(887/h*100)+'%;--pos:'+px+'% '+py+'%"></span>';
+ const image=CARD_IMAGES[sprite.sheet+'-'+sprite.x];
+ return '<img class="card-face" alt="'+esc(label)+'" src="'+image+'" decoding="async" width="'+sprite.w+'" height="'+sprite.h+'">';
 }
 function cardButton(c,meaning=true){return '<button class="card-button" data-card="'+esc(c.id)+'" aria-label="Consultar '+esc(c.name)+'">'+face(c.sprite,c.name)+'<span class="card-name">'+esc(c.name)+'</span>'+(meaning?'<span class="card-meaning">'+esc(c.significado)+'</span>':'')+'</button>'}
 function renderDeck(){

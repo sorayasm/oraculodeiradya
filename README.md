@@ -1,40 +1,32 @@
-
 # Oráculo de Iradya
 
-El Oráculo de Iradya es una baraja original de 22 cartas que integra los ciclos lunares, los elementos de la naturaleza, el ciclo del agua y las etapas de la vida como herramientas simbólicas de autoconocimiento y reflexión.
+Aplicación web estática con 22 cartas de la autora Iradya, ilustraciones inspiradas en las Pléyades, tiradas, catálogo y libro guía.
 
-## Aplicación web
+## Estructura
 
-La versión digital permite explorar la baraja, consultar el significado de cada carta y realizar distintas tiradas interactivas.
+- `index.html`: estructura y navegación.
+- `styles.css`: diseño adaptable a móviles y computadores.
+- `data.js`: fichas de las 22 cartas.
+- `app.js`: catálogo, búsqueda, fichas y tiradas.
+- `assets/cards/`: 22 ilustraciones y reverso.
+- `assets/fonts/`: tipografías Caveat y Lato y licencias.
+- `assets/logo.webp`: logo de Iradya.
+- `assets/pleyades.jpg`: foto de fondo.
+- `Oráculo de Iradya.pdf`: libro guía actualizado.
+- `CNAME`, `.nojekyll`: configuración de publicación estática.
 
-### Funcionalidades
+## Desarrollo local
 
-- Galería de las 22 cartas ilustradas.
-- Fichas descriptivas individuales.
-- Buscador de cartas.
-- Tiradas de una, tres, cuatro y cinco cartas.
-- Revelación individual de cartas.
-- Diseño adaptable a dispositivos móviles y computadores.
+Puedes abrir `index.html` en tu navegador, o usar Live Server en VS Code. No se requieren dependencias, npm ni API.
 
-## Libro guía
+## GitHub Pages
 
-El libro reúne los significados, mensajes, luces y sombras de cada carta, junto con sus correspondencias simbólicas, preguntas de reflexión y métodos de lectura.
+Copia el contenido de la carpeta a la raíz de tu repositorio existente. Reemplaza los archivos anteriores. Mantén la rama de publicación configurada en Settings > Pages (por ejemplo, main, /(root)). El archivo CNAME conserva el dominio oraculo.iradyamusic.com. Si publicas en otro dominio, ajusta o elimina ese archivo.
 
-[Consultar el libro guía en PDF](./Or%C3%A1culo%20de%20Iradya.pdf)
+No se envían preguntas ni datos personales a un servidor. Las cartas se utilizan para reflexión simbólica, no predicción.
 
-## Tecnologías
+## Créditos
 
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
-
-## Filosofía
-
-El oráculo no busca predecir el futuro, sino generar un espacio de introspección y conexión simbólica con los ciclos de la existencia.
-
-## Autora
-
-Iradya — concepto, creación y desarrollo del Oráculo de Iradya.
-
-© 2026 Iradya.
+Autora: Iradya.
+Fondo: NASA/JPL/Space Science Institute.
+Tipografías: Caveat y Lato (SIL Open Font License; licencias en assets/fonts).
