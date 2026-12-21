@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092729"><meta name="description" content="Oráculo de Iradya: 22 cartas de autoconocimiento y reflexión simbólica.">
+<title>Oráculo de Iradya</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./data.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-header"><a class="brand" href="#inicio" aria-label="Oráculo de Iradya, inicio"><span>Oráculo de</span><img src="./assets/logo.webp" alt="Iradya"></a><nav aria-label="Principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#baraja" data-nav="baraja">Baraja</a><a href="#tiradas" data-nav="tiradas">Tiradas</a><a href="#guia" data-nav="guia">Guía</a></nav></header>
+<main id="main">
+<section id="inicio" class="page home">
+ <div class="hero"><div class="hero-copy"><span class="eyebrow">22 cartas · Un solo camino</span><h1>Oráculo de<br><span>Iradya</span></h1><p>Un viaje simbólico a través de la naturaleza, los ciclos de la vida y el universo interior.</p><div class="actions"><button type="button" class="primary" id="daily">Sacar una carta</button><a class="secondary" href="#baraja">Explorar la baraja</a></div><p class="muted note">Una invitación a reflexionar, no a predecir tu destino.</p></div><div class="hero-art"><img src="./assets/cover.png" alt="Ilustración de las fases lunares y una planta de tres hojas"></div></div>
+ <div class="home-lower"><div class="section-head"><div><span class="eyebrow">La baraja</span><h2>Despierta tu curiosidad</h2></div><a href="#baraja" class="text-link">Ver todas las cartas</a></div><div class="teasers" id="teasers"></div></div>
+</section>
+<section id="baraja" class="page hidden"><div class="section-head"><div><span class="eyebrow">Oráculo de Iradya</span><h1>Las 22 cartas</h1><p>Selecciona una carta para leer su ficha completa.</p></div></div><div class="search-bar"><label for="search">Buscar carta</label><input id="search" type="search" placeholder="Nombre, significado o palabra clave…" autocomplete="off"><span id="count" aria-live="polite"></span></div><div class="deck-grid" id="deck"></div><p class="empty hidden" id="empty">No hay coincidencias. Prueba con otra palabra.</p></section>
+<section id="tiradas" class="page hidden"><span class="eyebrow">Reflexión simbólica</span><h1>Tu tirada</h1><p class="intro">Elige una forma de lectura, baraja y observa las cartas que aparecen. Las preguntas son una guía de reflexión personal.</p><div class="spread-options" id="spreads"></div><div class="reading-controls"><button class="primary" id="shuffle">Barajar cartas</button><button class="secondary" id="reveal-all" disabled>Revelar todas</button></div><p id="reading-status" role="status" class="muted"></p><div id="reading" class="reading" aria-label="Cartas de la tirada"></div></section>
+<section id="guia" class="page hidden"><span class="eyebrow">Libro guía</span><h1>Cómo leer el Oráculo</h1><div class="guide"><article><h2>Un solo camino</h2><p>Las 22 cartas forman un todo: la luna marca el ritmo, los elementos dan la materia, el agua recorre la vida, y las estrellas y el astral abren una dimensión simbólica del universo interior.</p><h2>La lectura</h2><p>Formula una pregunta abierta. Observa primero la ilustración y después lee su significado, luz, sombra y pregunta. No es necesario seguir un orden fijo; una carta invertida puede leerse al derecho.</p><h2>Preparación</h2><p>Busca un lugar tranquilo. Si lo deseas, escribe una intención antes de comenzar. Todos los rituales son opcionales y simbólicos; no se requieren aceites, plantas ni velas.</p></article><article><h2>Las tiradas</h2><h3>Una carta</h3><p>Una pregunta para reflexionar durante el día.</p><h3>Tres cartas</h3><p>Pasado, presente y posibilidades futuras si mantienes tu rumbo.</p><h3>Cuatro lunas</h3><p>Lo que nace, crece, se revela y lo que puedes soltar.</p><h3>La cruz</h3><p>Estado actual, mundo exterior, pensamientos, acciones y sentido de la situación.</p><p class="muted">Las correspondencias son símbolos, no predicciones ni indicaciones de salud. No sustituyen asesoramiento médico, psicológico o profesional.</p></article></div></section>
+</main>
+<footer><span>Oráculo de Iradya · Autora: Iradya</span><span>Reflexión y autoconocimiento</span></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><button class="icon-button" id="close-detail" aria-label="Cerrar ficha">✕</button></div><div class="detail-layout"><div id="detail-art" class="detail-art"></div><article id="detail-body"></article></div><div class="dialog-nav"><button class="secondary" id="prev-detail">Carta anterior</button><button class="secondary" id="next-detail">Carta siguiente</button></div></dialog>
+</body></html>
