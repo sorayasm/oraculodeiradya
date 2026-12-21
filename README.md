@@ -1,22 +1,40 @@
+
 # Oráculo de Iradya
 
-Aplicación web estática de 22 cartas. Autora: Iradya.
+El Oráculo de Iradya es una baraja original de 22 cartas que integra los ciclos lunares, los elementos de la naturaleza, el ciclo del agua y las etapas de la vida como herramientas simbólicas de autoconocimiento y reflexión.
 
-## Publicar en GitHub Pages
+## Aplicación web
 
-1. Descomprime el archivo ZIP. Crea un repositorio nuevo en GitHub.
-2. Sube **todos los archivos y la carpeta assets** a la raíz del repositorio (no solo index.html).
-3. En **Settings → Pages**, selecciona **Deploy from a branch**, la rama **main** y la carpeta **/(root)**; guarda.
-4. GitHub mostrará la dirección de tu sitio cuando termine la publicación.
+La versión digital permite explorar la baraja, consultar el significado de cada carta y realizar distintas tiradas interactivas.
 
-No necesitas npm, un servidor, claves API ni base de datos. También puedes abrir index.html directamente en un navegador.
+### Funcionalidades
 
-## Personalizar
+- Galería de las 22 cartas ilustradas.
+- Fichas descriptivas individuales.
+- Buscador de cartas.
+- Tiradas de una, tres, cuatro y cinco cartas.
+- Revelación individual de cartas.
+- Diseño adaptable a dispositivos móviles y computadores.
 
-- index.html: estructura.
-- styles.css: diseño y adaptación a pantallas.
-- data.js: fichas y referencias de las 22 cartas.
-- app.js: navegación, búsqueda, fichas y tiradas.
-- assets/: ilustraciones originales, logo y fuentes.
+## Libro guía
 
-El funcionamiento es local en el navegador y no envía preguntas ni datos personales. Las lecturas son herramientas de reflexión simbólica, no de predicción.
+El libro reúne los significados, mensajes, luces y sombras de cada carta, junto con sus correspondencias simbólicas, preguntas de reflexión y métodos de lectura.
+
+[Consultar el libro guía en PDF](./Or%C3%A1culo%20de%20Iradya.pdf)
+
+## Tecnologías
+
+- HTML5
+- CSS3
+- JavaScript
+- GitHub Pages
+
+## Filosofía
+
+El oráculo no busca predecir el futuro, sino generar un espacio de introspección y conexión simbólica con los ciclos de la existencia.
+
+## Autora
+
+Iradya — concepto, creación y desarrollo del Oráculo de Iradya.
+
+© 2026 Iradya.
