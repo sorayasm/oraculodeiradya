@@ -64,7 +64,7 @@ window.IRADYA_MOTOR = (() => {
     const relation=links.filter(l=>ids.includes(l.a)&&ids.includes(l.b)).map(l=>l.text);
     return {
       intro:classification.reframe,
-      parts:reading.map(r=>({title:r.role+' · '+r.c.name,meaning:r.c.significado,position:(roles[r.role]||'Una perspectiva de reflexión')+'.',light:titleCase(r.c.luz),shadow:titleCase(r.c.sombra),question:r.c.pregunta})),
+      parts:reading.map(r=>({title:r.role+' · '+r.c.name,meaning:r.c.significado,message:r.c.mensaje,position:(roles[r.role]||'Una perspectiva de reflexión')+'.',light:titleCase(r.c.luz),shadow:titleCase(r.c.sombra),question:r.c.pregunta})),
       connections:relation,
       synthesis:reading.length===1?'Observa la luz y la sombra como dos perspectivas de la misma carta.':
         'Explora cómo conviven '+reading.map(r=>r.c.name+' ('+r.c.significado+')').join('; ')+'. No busques una respuesta única: considera qué interpretación te resulta útil y qué no encaja con tu experiencia.',

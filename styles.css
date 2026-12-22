@@ -135,3 +135,6 @@ dialog{width:min(1000px,93vw);max-height:90dvh;background:#17192b;color:var(--pa
 .reading-board{background:radial-gradient(ellipse at 50% 25%,#614756 0%,#493342 52%,#352839 100%);border:1px solid #c5a88a77;box-shadow:0 16px 42px #0f091b88,inset 0 0 32px #23172c66}
 .consultation-slots .slot-empty{background:#36263388;border:1px dashed #d6b580aa}
 @media(max-width:720px){.consult-panel .spread-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;max-width:350px;margin:20px auto}.consult-panel .spread-option{max-width:166px;justify-self:center;padding:14px 10px}.consult-panel .spread-option strong{font-size:26px}.consult-panel .spread-option span{font-size:12px}}
+
+/* Mensaje de la carta: lectura en segunda persona. */
+.card-message{background:#50364f80;border-left:2px solid var(--gold);border-radius:4px;padding:14px 18px;margin:16px 0 20px}.card-message h3,.card-message h4{font:700 27px/1.1 var(--display);color:var(--gold);margin:0 0 8px}.card-message p{color:var(--pale);margin:0;line-height:1.65}

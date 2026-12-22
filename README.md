@@ -34,3 +34,5 @@ Tipografías: Caveat y Lato (SIL Open Font License; licencias en assets/fonts).
 ## Consulta guiada
 
 El tema se elige en la portada. La consulta continúa con una pregunta opcional, la modalidad de tirada, la elección manual o automática de cartas y la lectura progresiva. La baraja y el libro siguen disponibles desde el menú. El pie de página explica los límites de las lecturas y el procesamiento local de las preguntas.
+
+Cada carta cuenta con un mensaje reflexivo en segunda persona, tanto en su ficha como en las tiradas y el libro.
