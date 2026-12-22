@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const pages=['inicio','baraja','tiradas','guia'];
-let spread='one',reading=[],current=0,priorFocus=null;
+let spread='one',reading=[],pool=[],selected=new Set(),classification=null,current=0,priorFocus=null;
+const motor=window.IRADYA_MOTOR;
 const options=[
  {id:'one',title:'Una carta',desc:'El mensaje del día',roles:['Mensaje del día']},
  {id:'three',title:'Tres cartas',desc:'El camino',roles:['Pasado','Presente','Posibilidades']},
@@ -19,7 +20,7 @@ function face(sprite,label='Carta del oráculo'){
 function cardButton(c,meaning=true){return '<button class="card-button" data-card="'+esc(c.id)+'" aria-label="Consultar '+esc(c.name)+'">'+face(c.sprite,c.name)+'<span class="card-name">'+esc(c.name)+'</span>'+(meaning?'<span class="card-meaning">'+esc(c.significado)+'</span>':'')+'</button>'}
 function renderDeck(){
  const q=norm($('search').value.trim());
- const filtered=cards.filter(c=>norm([c.name,c.significado,c.descripción,c.luz,c.sombra,c.arcano,c.planta,c.cristal].join(' ')).includes(q));
+ const filtered=cards.filter(c=>norm([c.name,c.significado,c.descripción,c.luz,c.sombra,c.arcano,c.planta,c.cristal,c.aceite].join(' ')).includes(q));
  $('deck').innerHTML=filtered.map(c=>cardButton(c)).join('');
  $('count').textContent=filtered.length+' de '+cards.length+' cartas';$('empty').classList.toggle('hidden',filtered.length>0);
 }
@@ -36,25 +37,55 @@ function renderSpreads(){
  $('spreads').innerHTML=options.map(o=>'<button class="spread-option '+(o.id===spread?'selected':'')+'" type="button" data-spread="'+o.id+'" aria-pressed="'+(o.id===spread)+'"><strong>'+esc(o.title)+'</strong><span>'+esc(o.desc)+'</span></button>').join('');
 }
 function roles(){return options.find(o=>o.id===spread).roles}
+function resetReading(){
+ reading=[];pool=[];selected=new Set();classification=null;renderReading();
+}
 function newReading(){
- const arr=[...cards];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
- reading=roles().map((role,i)=>({role,c:arr[i],shown:false}));renderReading();
+ classification=motor.classify($('reading-question').value,$('reading-topic').value);
+ selected=new Set();pool=[];reading=[];
+ if(!classification.allowed){renderReading();return}
+ pool=motor.shuffle(cards);
+ reading=roles().map(role=>({role,c:null,shown:false}));renderReading();
+}
+function chooseCard(i){
+ if(!classification?.allowed||!pool[i]||selected.has(i))return;
+ const empty=reading.find(r=>!r.c);if(!empty)return;
+ empty.c=pool[i];selected.add(i);renderReading();
+ const next=[...document.querySelectorAll('[data-choice]')].find(el=>!el.disabled);
+ if(reading.every(r=>r.c))$('reveal-all').focus();else next?.focus();
+}
+function completeSelection(){
+ if(!classification?.allowed)return;
+ const rest=pool.map((_,i)=>i).filter(i=>!selected.has(i));
+ for(const r of reading){if(!r.c&&rest.length){const i=rest.shift();r.c=pool[i];selected.add(i)}}
+ renderReading();
 }
 function renderReading(){
- $('reading').innerHTML=reading.map((r,i)=>'<div class="reading-slot"><span class="role">'+esc(r.role)+'</span><button type="button" class="card-button" data-slot="'+i+'" aria-label="'+(r.shown?'Consultar '+esc(r.c.name):'Revelar '+esc(r.role))+'">'+face(r.shown?r.c.sprite:back,r.shown?r.c.name:'Reverso de la carta')+'<span class="card-name">'+(r.shown?esc(r.c.name):'Revelar carta')+'</span><span class="hint">'+(r.shown?'Consultar ficha':'Toca para revelar')+'</span></button></div>').join('');
+ const complete=reading.length>0&&reading.every(r=>r.c);
+ const chosen=reading.filter(r=>r.c).length;
+ $('reading').innerHTML=reading.map((r,i)=>'<div class="reading-slot"><span class="role">'+esc(r.role)+'</span>'+(r.c?'<button type="button" class="card-button" data-slot="'+i+'" '+(complete?'':'disabled')+' aria-label="'+(r.shown?'Consultar '+esc(r.c.name):'Revelar '+esc(r.role))+'">'+face(r.shown?r.c.sprite:back,r.shown?r.c.name:'Reverso de la carta')+'<span class="card-name">'+(r.shown?esc(r.c.name):'Carta elegida')+'</span></button>':'<div class="slot-empty" aria-label="Posición vacía"></div>')+'</div>').join('');
  const shown=reading.filter(r=>r.shown).length;
- $('reading-status').textContent=reading.length?shown+' de '+reading.length+' cartas reveladas':'Selecciona una tirada y baraja para empezar.';
- $('reveal-all').disabled=!reading.length||shown===reading.length;
+ $('reading-status').textContent=classification&&!classification.allowed?classification.notice:complete?shown+' de '+reading.length+' cartas reveladas':reading.length?chosen+' de '+reading.length+' cartas elegidas':'Elige una modalidad y baraja para comenzar.';
+ $('auto-draw').disabled=!reading.length||complete;
+ $('reveal-all').disabled=!complete||shown===reading.length;
+ $('choice-area').classList.toggle('hidden',!pool.length||complete);
+ $('choice-deck').innerHTML=pool.length&&!complete?pool.map((c,i)=>'<button type="button" class="choice-card" data-choice="'+i+'" aria-label="Elegir carta '+(i+1)+'" '+(selected.has(i)?'disabled':'')+'>'+face(back,'Carta boca abajo')+'</button>').join(''):'';
+ const result=motor.interpret(reading,classification);
+ $('reading-result').classList.toggle('hidden',!result);
+ $('reading-result').innerHTML=result?'<h2>Tu lectura simbólica</h2>'+(result.intro?'<p class="muted">'+esc(result.intro)+'</p>':'')+result.parts.map(p=>'<section class="interpretation-part"><h3>'+esc(p.title)+'</h3><p>'+esc(p.position)+' <strong>'+esc(p.meaning)+'</strong>.</p><p><strong>Luz:</strong> '+esc(p.light)+'</p><p><strong>Sombra:</strong> '+esc(p.shadow)+'</p><p>'+esc(p.question)+'</p></section>').join('')+'<h3>Las cartas en conjunto</h3>'+result.connections.map(t=>'<p>'+esc(t)+'</p>').join('')+'<p>'+esc(result.synthesis)+'</p><p><strong>Pregunta final:</strong> '+esc(result.prompt)+'</p><p class="muted">Esta lectura es una invitación a reflexionar, no una predicción ni una decisión por ti.</p>':''; 
 }
 document.addEventListener('click',event=>{
  const c=event.target.closest('[data-card]');if(c){provided(c.dataset.card);return}
- const s=event.target.closest('[data-spread]');if(s){spread=s.dataset.spread;reading=[];renderSpreads();renderReading();return}
- const r=event.target.closest('[data-slot]');if(r){const n=Number(r.dataset.slot);if(!reading[n])return;if(reading[n].shown){provided(reading[n].c.id)}else{reading[n].shown=true;renderReading();document.querySelector('[data-slot="'+n+'"]')?.focus()}}
+ const s=event.target.closest('[data-spread]');if(s){spread=s.dataset.spread;resetReading();renderSpreads();return}
+ const choice=event.target.closest('[data-choice]');if(choice){chooseCard(Number(choice.dataset.choice));return}
+ const r=event.target.closest('[data-slot]');if(r){const n=Number(r.dataset.slot);if(!reading[n]?.c||!reading.every(x=>x.c))return;if(reading[n].shown){provided(reading[n].c.id)}else{reading[n].shown=true;renderReading();document.querySelector('[data-slot="'+n+'"]')?.focus()}}
 });
 $('search').addEventListener('input',renderDeck);
 $('daily').addEventListener('click',()=>{spread='one';renderSpreads();newReading();location.hash='tiradas';navigate();$('reading').scrollIntoView({block:'nearest'})});
 $('shuffle').addEventListener('click',newReading);
-$('reveal-all').addEventListener('click',()=>{reading.forEach(r=>r.shown=true);renderReading()});
+$('auto-draw').addEventListener('click',completeSelection);
+$('reveal-all').addEventListener('click',()=>{if(!reading.every(r=>r.c))return;reading.forEach(r=>r.shown=true);renderReading()});
+$('reading-question').addEventListener('input',resetReading);$('reading-topic').addEventListener('change',resetReading);
 $('close-detail').addEventListener('click',()=>$('detail').close());
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
 $('detail').addEventListener('close',()=>priorFocus?.focus());

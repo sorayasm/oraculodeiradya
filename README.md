@@ -8,10 +8,10 @@ Aplicación web estática con 22 cartas de la autora Iradya, ilustraciones inspi
 - `styles.css`: diseño adaptable a móviles y computadores.
 - `data.js`: fichas de las 22 cartas.
 - `app.js`: catálogo, búsqueda, fichas y tiradas.
-- `assets/cards/`: 22 ilustraciones y reverso.
+- `motor.js`: selección sin sesgo, clasificación básica de preguntas e interpretación simbólica original.
+- `assets/cards/`: 22 ilustraciones con correspondencias de planta, cristal y aceite y un reverso.
 - `assets/fonts/`: tipografías Caveat y Lato y licencias.
 - `assets/logo.webp`: logo de Iradya.
-- `assets/pleyades.jpg`: foto de fondo.
 - `Oráculo de Iradya.pdf`: libro guía actualizado.
 - `CNAME`, `.nojekyll`: configuración de publicación estática.
 
@@ -23,10 +23,10 @@ Puedes abrir `index.html` en tu navegador, o usar Live Server en VS Code. No se 
 
 Copia el contenido de la carpeta a la raíz de tu repositorio existente. Reemplaza los archivos anteriores. Mantén la rama de publicación configurada en Settings > Pages (por ejemplo, main, /(root)). El archivo CNAME conserva el dominio oraculo.iradyamusic.com. Si publicas en otro dominio, ajusta o elimina ese archivo.
 
-No se envían preguntas ni datos personales a un servidor. Las cartas se utilizan para reflexión simbólica, no predicción.
+La selección usa crypto.getRandomValues() y permite elegir manualmente o al azar. No se envían ni se guardan preguntas o datos personales. La clasificación de consultas utiliza reglas limitadas, no inteligencia artificial ni evaluación profesional. Las cartas se utilizan para reflexión simbólica, no predicción.
 
 ## Créditos
 
 Autora: Iradya.
-Fondo: NASA/JPL/Space Science Institute.
+Fondo de interfaz: degradado azul noche y verde petróleo.
 Tipografías: Caveat y Lato (SIL Open Font License; licencias en assets/fonts).
