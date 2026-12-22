@@ -28,7 +28,7 @@ La selección usa crypto.getRandomValues() y permite elegir manualmente o al aza
 ## Créditos
 
 Autora: Iradya.
-Fondo de interfaz: degradado azul noche y verde petróleo.
+Fondo de interfaz: degradado violeta nocturno y mesa ciruela.
 Tipografías: Caveat y Lato (SIL Open Font License; licencias en assets/fonts).
 
 ## Consulta guiada
