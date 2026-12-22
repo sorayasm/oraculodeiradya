@@ -33,3 +33,90 @@ dialog{width:min(1000px,93vw);max-height:90dvh;background:#17192b;color:var(--pa
 .interpretation-part h3{color:var(--gold)}
 .interpretation-part p{margin:8px 0}
 @media(max-width:720px){.choice-deck{grid-template-columns:repeat(6,minmax(0,1fr))}.choice-area{padding:14px}.question-panel{padding:14px}}
+
+/* Identidad Iradya: consulta guiada integrada desde la portada. */
+.consultation-landing{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,76px);min-height:0;align-items:start;padding:20px 0 30px}
+.consultation-landing .hero-copy{padding:16px 0 0;text-align:center}
+.consultation-landing .hero-logo{margin:6px auto 0;width:min(100%,440px)}
+.consultation-landing .hero-statement{font:700 clamp(31px,4vw,48px)/1.08 var(--display);color:var(--pale);margin:18px auto 8px;max-width:450px}
+.consultation-landing .hero-copy>p{margin-left:auto;margin-right:auto}
+.consultation-landing .hero-art{min-height:0;margin:20px auto 0;max-width:440px;padding:18px 0;overflow:visible}
+.landing-topics{border-left:1px solid #d6b58040;padding:20px 0 20px clamp(22px,4vw,48px)}
+.landing-topics .eyebrow{display:block}
+.landing-topics h2{font-size:clamp(42px,5vw,64px);margin:8px 0 4px}
+.landing-topics>p{margin:0 0 18px}
+.topic-grid{display:grid;gap:12px}
+.topic-option{display:grid;grid-template-columns:48px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;text-align:left;background:#142632d9;color:var(--pale);border:1px solid #b7c9bd33;border-radius:12px;padding:17px 18px;min-height:94px;transition:background .2s,border .2s,transform .2s}
+.topic-option:hover,.topic-option:focus-visible{background:#1c3c40;border-color:#c5a776;transform:translateY(-2px)}
+.topic-option strong{display:block;font:700 28px/1.08 var(--display);color:#f6f1e8}
+.topic-option small{display:block;color:#c4d1d2;line-height:1.35;margin-top:5px;font-size:14px}
+.topic-mark{display:grid;place-items:center;width:45px;height:45px;background:#142f35;border:1px solid #b3b98b60;border-radius:50%;color:var(--gold);font-size:25px}
+.topic-option>span:last-child{color:var(--gold);font-size:21px}
+.landing-topics>.note{margin-top:20px;font-size:13px}
+.consultation{max-width:1080px;padding-top:30px}
+.consult-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:38px}
+.back-button{border:0;background:transparent;color:var(--pale);padding:8px 0;font-weight:700;white-space:nowrap}
+.consult-progress{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;font-size:12px}
+.consult-progress span{color:#afbdc3;padding:5px 9px;border-bottom:2px solid #9aafaa40}
+.consult-progress span.active{border-color:var(--gold);color:var(--gold);font-weight:700}
+.consult-progress span.done{color:#bed4bd;border-color:#82a48a}
+.consult-panel{max-width:660px;margin:0 auto 32px}
+.consult-panel h1,.table-heading h1{font-size:clamp(47px,7vw,78px);margin:12px 0;font-weight:700}
+.consult-panel>p{color:#d3dddd;margin:0 0 22px}
+.consult-panel .question-panel{margin:22px 0 12px;padding:18px}
+.suggestions{display:grid;gap:9px}
+.question-suggestion{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:15px 18px;border:1px solid #a8c4bd44;border-radius:9px;background:#162c36;color:var(--pale)}
+.question-suggestion:hover{border-color:var(--gold);background:#1b3b42}
+.question-suggestion span{color:var(--gold)}
+.full-action{display:block;width:100%;margin-top:18px;text-align:center;padding:16px}
+.question-panel textarea{resize:vertical;min-height:86px}
+.consult-panel .spread-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.consult-panel .spread-option{min-height:116px;background:#142632;color:var(--pale);text-align:left;border-radius:10px}
+.consult-panel .spread-option.selected{border-color:var(--gold);background:#21403e}
+.table-heading{text-align:center;margin-bottom:22px}
+.table-question{font-size:18px;color:#dce3d9;overflow-wrap:anywhere}
+.reading-board{padding:clamp(12px,2.5vw,28px);border:1px solid #b4c5ad55;border-radius:18px;background:linear-gradient(155deg,#101d2b,#18363a);box-shadow:0 12px 48px #07121c66}
+.reading-board #reading-status{text-align:center;margin:0 0 18px}
+.consultation-slots{display:flex;flex-wrap:wrap;justify-content:center;align-items:start;gap:clamp(12px,2vw,24px);margin:0 auto 18px}
+.consultation-slots .reading-slot{width:clamp(85px,16%,140px);margin:0;gap:8px;min-width:0}
+.consultation-slots .role{height:34px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.consultation-slots .card-name{font-size:19px;line-height:1.1}
+.consultation-slots .card-face{animation:card-reveal .3s ease both}
+@keyframes card-reveal{from{opacity:.4;transform:perspective(650px) rotateY(25deg)}to{opacity:1;transform:perspective(650px) rotateY(0)}}
+.consult-table .choice-area{background:transparent;border:0;margin:0;padding:10px 0}
+.consult-table .choice-deck{grid-template-columns:repeat(11,minmax(0,1fr));gap:12px;max-width:830px;margin:0 auto}
+.consult-table .choice-card:disabled{visibility:hidden}
+.consult-table .reading-controls{justify-content:center;margin:18px 0 0;gap:10px;flex-wrap:wrap}
+.reading-result{background:#152934f2;margin:22px auto 0}
+.reading-finish{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.site-footer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:32px 5% 40px;background:#0c1824;color:#b0c0c6;border-top:1px solid #809b9450}
+.footer-brand img{width:128px;height:47px;object-fit:cover}
+.footer-brand p{margin:5px 0 17px;font-size:13px}
+.footer-notice{max-width:830px;font-size:12px;line-height:1.65;color:#adbdc1}
+.footer-notice p{margin:7px 0 12px}
+@media(max-width:720px){
+ .consultation-landing{display:flex;flex-direction:column;gap:12px;padding:0 0 20px}
+ .consultation-landing .hero-copy{padding:4px 0 0;width:100%}
+ .consultation-landing .hero h1{font-size:37px}
+ .consultation-landing .hero-logo{max-width:260px}
+ .consultation-landing .hero-statement{font-size:29px;margin:10px auto 4px}
+ .consultation-landing .hero-copy>p:not(.hero-statement){font-size:14px;margin:4px auto 8px}
+ .consultation-landing .hero-art{display:flex;width:146px;max-width:100%;min-height:0;margin:8px auto 0;padding:5px 0 9px}.consultation-landing .hero-art img{max-width:49px}.consultation-landing .hero-art img:nth-child(2){max-width:53px}
+ .landing-topics{width:100%;padding:14px 0;border-left:0;border-top:1px solid #d6b58040}
+ .landing-topics h2{font-size:43px}
+ .topic-option{min-height:82px;padding:13px 12px;gap:10px;grid-template-columns:38px 1fr 16px}
+ .topic-option strong{font-size:25px}
+ .topic-option small{font-size:12px}
+ .topic-mark{width:35px;height:35px;font-size:21px}
+ .consult-top{align-items:start;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+ .consult-progress{justify-content:start;width:100%;gap:3px}
+ .consult-progress span{padding:4px 5px;font-size:11px}
+ .consult-panel h1,.table-heading h1{font-size:47px}
+ .consult-table .choice-deck{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ .consultation-slots .reading-slot{width:calc((100% - 30px)/3);max-width:105px}
+ .consultation-slots{gap:10px}
+ .consultation-slots .role{height:27px;font-size:9px}
+ .table-question{font-size:15px}
+ .consult-table .reading-controls button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.consultation-slots .card-face{animation:none}}

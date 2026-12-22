@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const pages=['inicio','baraja','tiradas','guia'];
-let spread='one',reading=[],pool=[],selected=new Set(),classification=null,current=0,priorFocus=null;
+let spread='one',reading=[],pool=[],selected=new Set(),classification=null,current=0,priorFocus=null,consultStep=0;
 const motor=window.IRADYA_MOTOR;
 const options=[
  {id:'one',title:'Una carta',desc:'El mensaje del día',roles:['Mensaje del día']},
@@ -33,6 +33,38 @@ function detail(index){
  const d=$('detail');if(!d.open){priorFocus=document.activeElement;d.showModal();$('close-detail').focus()}d.scrollTop=0;
 }
 function provided(id){const idx=cards.findIndex(c=>c.id===id);if(idx>=0)detail(idx)}
+const topics={
+ personal:{name:'Mundo interior',questions:['¿Qué necesito comprender de mí en este momento?','¿Qué emoción merece mi atención?','¿Qué me ayudaría a ver esta situación con más claridad?']},
+ proyectos:{name:'Proyectos y creatividad',questions:['¿Qué idea merece mi atención hoy?','¿Qué pequeño paso puedo dar para avanzar?','¿Qué recurso o fortaleza puedo reconocer?']},
+ vinculos:{name:'Vínculos y comunidad',questions:['¿Qué puedo comunicar con más claridad?','¿Qué límites necesito respetar?','¿Qué puedo cuidar en mis vínculos?']},
+ cambios:{name:'Cambios y decisiones',questions:['¿Qué deseo conservar durante este cambio?','¿Qué necesito dejar de cargar?','¿Qué alternativa puedo explorar con calma?']}
+};
+function showConsultStep(n,focus=true){
+ consultStep=Math.max(0,Math.min(4,n));
+ ['consult-topic','consult-question','consult-spread','consult-table'].forEach((id,i)=>$(id).classList.toggle('hidden',Math.min(consultStep,3)!==i));
+ document.querySelectorAll('[data-progress]').forEach(el=>{const i=Number(el.dataset.progress);el.classList.toggle('active',i===consultStep);el.classList.toggle('done',i<consultStep);if(i===consultStep)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+ $('table-heading').textContent=consultStep===4?'Tu lectura':'Elige tus cartas';
+ $('consult-back').textContent=consultStep===0?'← Inicio':'← Volver';
+ if(focus&&location.hash==='#tiradas'){
+  const ids=['topic-heading','question-heading','spread-heading','table-heading','table-heading'];
+  $(ids[consultStep]).focus();window.scrollTo(0,0);
+ }
+}
+function startTopic(topic){
+ if(!topics[topic])return;
+ $('reading-topic').value=topic;$('reading-question').value='';
+ $('question-notice').textContent='';$('topic-label').textContent=topics[topic].name;
+ $('question-suggestions').innerHTML=topics[topic].questions.map((q,i)=>'<button type="button" class="question-suggestion" data-question="'+i+'">'+esc(q)+'<span aria-hidden="true">→</span></button>').join('');
+ resetReading();location.hash='tiradas';navigate();showConsultStep(1);
+}
+function advanceQuestion(){
+ const check=motor.classify($('reading-question').value,$('reading-topic').value);
+ if(!check.allowed){$('question-notice').textContent=check.notice;return;}
+ $('question-notice').textContent='';showConsultStep(2);
+}
+function restartConsult(){
+ resetReading();$('reading-question').value='';$('question-notice').textContent='';spread='one';renderSpreads();showConsultStep(0);location.hash='inicio';navigate();
+}
 function renderSpreads(){
  $('spreads').innerHTML=options.map(o=>'<button class="spread-option '+(o.id===spread?'selected':'')+'" type="button" data-spread="'+o.id+'" aria-pressed="'+(o.id===spread)+'"><strong>'+esc(o.title)+'</strong><span>'+esc(o.desc)+'</span></button>').join('');
 }
@@ -43,9 +75,11 @@ function resetReading(){
 function newReading(){
  classification=motor.classify($('reading-question').value,$('reading-topic').value);
  selected=new Set();pool=[];reading=[];
- if(!classification.allowed){renderReading();return}
+ if(!classification.allowed){$('question-notice').textContent=classification.notice;showConsultStep(1);renderReading();return}
+ $('table-topic').textContent=topics[$('reading-topic').value]?.name||'Reflexión personal';
+ $('table-question').textContent=$('reading-question').value.trim()||'Una consulta abierta';
  pool=motor.shuffle(cards);
- reading=roles().map(role=>({role,c:null,shown:false}));renderReading();
+ reading=roles().map(role=>({role,c:null,shown:false}));showConsultStep(3);renderReading();
 }
 function chooseCard(i){
  if(!classification?.allowed||!pool[i]||selected.has(i))return;
@@ -66,31 +100,39 @@ function renderReading(){
  $('reading').innerHTML=reading.map((r,i)=>'<div class="reading-slot"><span class="role">'+esc(r.role)+'</span>'+(r.c?'<button type="button" class="card-button" data-slot="'+i+'" '+(complete?'':'disabled')+' aria-label="'+(r.shown?'Consultar '+esc(r.c.name):'Revelar '+esc(r.role))+'">'+face(r.shown?r.c.sprite:back,r.shown?r.c.name:'Reverso de la carta')+'<span class="card-name">'+(r.shown?esc(r.c.name):'Carta elegida')+'</span></button>':'<div class="slot-empty" aria-label="Posición vacía"></div>')+'</div>').join('');
  const shown=reading.filter(r=>r.shown).length;
  $('reading-status').textContent=classification&&!classification.allowed?classification.notice:complete?shown+' de '+reading.length+' cartas reveladas':reading.length?chosen+' de '+reading.length+' cartas elegidas':'Elige una modalidad y baraja para comenzar.';
- $('auto-draw').disabled=!reading.length||complete;
- $('reveal-all').disabled=!complete||shown===reading.length;
+ $('auto-draw').disabled=!reading.length||complete;$('auto-draw').classList.toggle('hidden',!reading.length||complete);
+ $('reveal-all').disabled=!complete||shown===reading.length;$('reveal-all').classList.toggle('hidden',!complete||shown===reading.length);
+ $('reveal-next').disabled=!complete||shown===reading.length;$('reveal-next').classList.toggle('hidden',!complete||shown===reading.length);
+ $('reading-finish').classList.toggle('hidden',!(complete&&shown===reading.length));
  $('choice-area').classList.toggle('hidden',!pool.length||complete);
  $('choice-deck').innerHTML=pool.length&&!complete?pool.map((c,i)=>'<button type="button" class="choice-card" data-choice="'+i+'" aria-label="Elegir carta '+(i+1)+'" '+(selected.has(i)?'disabled':'')+'>'+face(back,'Carta boca abajo')+'</button>').join(''):'';
  const result=motor.interpret(reading,classification);
  $('reading-result').classList.toggle('hidden',!result);
+ if(result&&consultStep===3)showConsultStep(4,false);
  $('reading-result').innerHTML=result?'<h2>Tu lectura simbólica</h2>'+(result.intro?'<p class="muted">'+esc(result.intro)+'</p>':'')+result.parts.map(p=>'<section class="interpretation-part"><h3>'+esc(p.title)+'</h3><p>'+esc(p.position)+' <strong>'+esc(p.meaning)+'</strong>.</p><p><strong>Luz:</strong> '+esc(p.light)+'</p><p><strong>Sombra:</strong> '+esc(p.shadow)+'</p><p>'+esc(p.question)+'</p></section>').join('')+'<h3>Las cartas en conjunto</h3>'+result.connections.map(t=>'<p>'+esc(t)+'</p>').join('')+'<p>'+esc(result.synthesis)+'</p><p><strong>Pregunta final:</strong> '+esc(result.prompt)+'</p><p class="muted">Esta lectura es una invitación a reflexionar, no una predicción ni una decisión por ti.</p>':''; 
 }
 document.addEventListener('click',event=>{
+ const t=event.target.closest('[data-topic]');if(t){startTopic(t.dataset.topic);return}
+ const q=event.target.closest('[data-question]');if(q){const topic=topics[$('reading-topic').value];if(topic){$('reading-question').value=topic.questions[Number(q.dataset.question)]||'';advanceQuestion()}return}
  const c=event.target.closest('[data-card]');if(c){provided(c.dataset.card);return}
  const s=event.target.closest('[data-spread]');if(s){spread=s.dataset.spread;resetReading();renderSpreads();return}
  const choice=event.target.closest('[data-choice]');if(choice){chooseCard(Number(choice.dataset.choice));return}
  const r=event.target.closest('[data-slot]');if(r){const n=Number(r.dataset.slot);if(!reading[n]?.c||!reading.every(x=>x.c))return;if(reading[n].shown){provided(reading[n].c.id)}else{reading[n].shown=true;renderReading();document.querySelector('[data-slot="'+n+'"]')?.focus()}}
 });
 $('search').addEventListener('input',renderDeck);
-$('daily').addEventListener('click',()=>{spread='one';renderSpreads();newReading();location.hash='tiradas';navigate();$('reading').scrollIntoView({block:'nearest'})});
+$('continue-question').addEventListener('click',advanceQuestion);
+$('consult-back').addEventListener('click',()=>{if(consultStep<=1){restartConsult();return}if(consultStep>=3){resetReading();showConsultStep(2);return}showConsultStep(consultStep-1)});
+$('restart-consult').addEventListener('click',restartConsult);
+$('reveal-next').addEventListener('click',()=>{if(!reading.every(r=>r.c))return;const r=reading.find(r=>!r.shown);if(r){r.shown=true;renderReading()}});
+
 $('shuffle').addEventListener('click',newReading);
 $('auto-draw').addEventListener('click',completeSelection);
 $('reveal-all').addEventListener('click',()=>{if(!reading.every(r=>r.c))return;reading.forEach(r=>r.shown=true);renderReading()});
-$('reading-question').addEventListener('input',resetReading);$('reading-topic').addEventListener('change',resetReading);
+$('reading-question').addEventListener('input',()=>{resetReading();$('question-notice').textContent=''});$('reading-topic').addEventListener('change',resetReading);
 $('close-detail').addEventListener('click',()=>$('detail').close());
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
 $('detail').addEventListener('close',()=>priorFocus?.focus());
 $('prev-detail').addEventListener('click',()=>detail(current-1));
 $('next-detail').addEventListener('click',()=>detail(current+1));
 window.addEventListener('hashchange',navigate);
-$('teasers').innerHTML=[cards[0],cards[4],cards[9],cards[15],cards[16],cards[20]].map(c=>cardButton(c,false)).join('');
-renderDeck();renderSpreads();renderReading();navigate();
+renderDeck();renderSpreads();renderReading();showConsultStep(0,false);navigate();
