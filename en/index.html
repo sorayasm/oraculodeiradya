@@ -1,409 +1,81 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href="https://oraculo.iradyamusic.com/en/"
-    />
-    <link
-      rel="alternate"
-      hreflang="es"
-      href="https://oraculo.iradyamusic.com/"
-    />
-    <meta name="theme-color" content="#10111f" />
-    <meta
-      name="description"
-      content="Iradya&#x27;s Oracle: 22 cards for self-discovery and symbolic reflection."
-    />
-    <title>Iradya's Oracle</title>
-    <link rel="stylesheet" href="../styles.css" />
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="en" href="https://oraculo.iradyamusic.com/en/"><link rel="alternate" hreflang="es" href="https://oraculo.iradyamusic.com/">
+<meta name="theme-color" content="#10111f"><meta name="description" content="Iradya&#x27;s Oracle: 22 cards for self-discovery and symbolic reflection.">
+<title>Iradya's Oracle</title>
+<link rel="stylesheet" href="../styles.css">
 
-    <script src="./data.js" defer></script>
-    <script src="./motor.js" defer></script>
-    <script src="./app.js" defer></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="#inicio" aria-label="Iradya&#x27;s Oracle, home"
-        ><span>Oracle by</span><img src="../assets/logo.webp" alt="Iradya"
-      /></a>
-      <nav aria-label="Main">
-        <a href="#inicio" data-nav="inicio">Home</a
-        ><a href="#baraja" data-nav="baraja">Deck</a
-        ><a href="#tiradas" data-nav="tiradas">Spreads</a
-        ><a href="#guia" data-nav="guia">Guide</a
-        ><a href="https://www.iradyamusic.com/">About me</a
-        ><a
-          class="language-switch"
-          href="../"
-          hreflang="es"
-          lang="es"
-          aria-label="Versión en español"
-          >ES</a
-        >
-      </nav>
-    </header>
-    <main id="main">
-      <section id="inicio" class="page home">
-        <div class="hero consultation-landing">
-          <div class="hero-copy">
-            <h1>
-              Oracle by<span class="hero-logo"
-                ><img src="../assets/logo.webp" alt="Iradya"
-              /></span>
-            </h1>
-            <p class="hero-statement">A moment to look within.</p>
-            <p>
-              22 cards inspired by nature, the cycles of life and the Pleiades.
-            </p>
-            <div class="hero-art" aria-label="Oracle illustrations">
-              <img
-                class="hero-card"
-                alt="Full Moon"
-                src="../assets/cards-en/luna-llena.webp"
-                width="495"
-                height="1086"
-              /><img
-                class="hero-card"
-                alt="Life"
-                src="../assets/cards-en/vida.webp"
-                width="495"
-                height="1086"
-              /><img
-                class="hero-card"
-                alt="Stars"
-                src="../assets/cards-en/estrellas.webp"
-                width="495"
-                height="1086"
-              />
-            </div>
-          </div>
-          <section
-            class="landing-topics"
-            aria-labelledby="landing-topic-heading"
-          >
-            <span class="eyebrow">Start your reading</span>
-            <h2 id="landing-topic-heading">What would you like to explore?</h2>
-            <p>Choose a topic to begin.</p>
-            <div class="topic-grid">
-              <button type="button" class="topic-option" data-topic="personal">
-                <span class="topic-mark" aria-hidden="true">☾</span
-                ><span
-                  ><strong>Inner world</strong
-                  ><small>Emotions, ideas and self-discovery.</small></span
-                ><span aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="topic-option" data-topic="proyectos">
-                <span class="topic-mark" aria-hidden="true">✦</span
-                ><span
-                  ><strong>Projects and creativity</strong
-                  ><small>Ideas, goals and new beginnings.</small></span
-                ><span aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="topic-option" data-topic="vinculos">
-                <span class="topic-mark" aria-hidden="true">◇</span
-                ><span
-                  ><strong>Relationships and community</strong
-                  ><small>Communication, belonging and boundaries.</small></span
-                ><span aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="topic-option" data-topic="cambios">
-                <span class="topic-mark" aria-hidden="true">↗</span
-                ><span
-                  ><strong>Change and decisions</strong
-                  ><small>Transitions and everyday choices.</small></span
-                ><span aria-hidden="true">→</span>
-              </button>
-            </div>
-            <p class="muted note">
-              A reflective experience, without predictions or personal data.
-            </p>
-          </section>
-        </div>
-      </section>
-      <section id="baraja" class="page hidden">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Iradya's Oracle</span>
-            <h1>The 22 cards</h1>
-            <p>Select a card to read its full guide.</p>
-          </div>
-        </div>
-        <div class="search-bar">
-          <label for="search">Find a card</label
-          ><input
-            id="search"
-            type="search"
-            placeholder="Name, meaning or keyword…"
-            autocomplete="off"
-          /><span id="count" aria-live="polite"></span>
-        </div>
-        <div class="deck-grid" id="deck"></div>
-        <p class="empty hidden" id="empty">No matches. Try another word.</p>
-      </section>
-      <section id="tiradas" class="page consultation hidden">
-        <div class="consult-top">
-          <button
-            type="button"
-            class="back-button"
-            id="consult-back"
-            aria-label="Go back to the previous step"
-          >
-            ← Back
-          </button>
-          <div class="consult-progress" aria-label="Reading progress">
-            <span data-progress="0">Topic</span
-            ><span data-progress="1">Question</span
-            ><span data-progress="2">Spread</span
-            ><span data-progress="3">Cards</span
-            ><span data-progress="4">Reading</span>
-          </div>
-        </div>
-        <section
-          id="consult-topic"
-          class="consult-panel"
-          aria-labelledby="topic-heading"
-        >
-          <h1 id="topic-heading" tabindex="-1">
-            What would you like to explore?
-          </h1>
-          <p>Choose a topic to guide your reflection.</p>
-          <div class="topic-grid">
-            <button type="button" class="topic-option" data-topic="personal">
-              <span class="topic-mark" aria-hidden="true">☾</span
-              ><span
-                ><strong>Inner world</strong
-                ><small>Emotions, ideas and self-discovery.</small></span
-              ><span aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="topic-option" data-topic="proyectos">
-              <span class="topic-mark" aria-hidden="true">✦</span
-              ><span
-                ><strong>Projects and creativity</strong
-                ><small>Ideas, goals and new beginnings.</small></span
-              ><span aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="topic-option" data-topic="vinculos">
-              <span class="topic-mark" aria-hidden="true">◇</span
-              ><span
-                ><strong>Relationships and community</strong
-                ><small>Communication, belonging and boundaries.</small></span
-              ><span aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="topic-option" data-topic="cambios">
-              <span class="topic-mark" aria-hidden="true">↗</span
-              ><span
-                ><strong>Change and decisions</strong
-                ><small>Transitions and everyday choices.</small></span
-              ><span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </section>
-        <section
-          id="consult-question"
-          class="consult-panel hidden"
-          aria-labelledby="question-heading"
-        >
-          <span class="eyebrow" id="topic-label"></span>
-          <h1 id="question-heading" tabindex="-1">Ask your question</h1>
-          <p>Choose a suggestion or write your own.</p>
-          <div class="suggestions" id="question-suggestions"></div>
-          <div class="question-panel">
-            <label for="reading-question">Your question (optional)</label
-            ><textarea
-              id="reading-question"
-              rows="3"
-              maxlength="300"
-              placeholder="What would I like to understand better?"
-            ></textarea>
-            <p class="muted note">
-              We do not save or send your question. It guides reflection, not
-              the random draw.
-            </p>
-          </div>
-          <p id="question-notice" role="status" class="muted"></p>
-          <button
-            type="button"
-            class="primary full-action"
-            id="continue-question"
-          >
-            Continue →
-          </button>
-        </section>
-        <section
-          id="consult-spread"
-          class="consult-panel hidden"
-          aria-labelledby="spread-heading"
-        >
-          <h1 id="spread-heading" tabindex="-1">Choose your spread</h1>
-          <p>More cards offer more perspectives to consider.</p>
-          <div class="spread-options" id="spreads"></div>
-          <p id="spread-note" class="muted"></p>
-          <button type="button" class="primary full-action" id="shuffle">
-            Shuffle cards →
-          </button>
-        </section>
-        <section
-          id="consult-table"
-          class="consult-table hidden"
-          aria-labelledby="table-heading"
-        >
-          <div class="table-heading">
-            <span class="eyebrow" id="table-topic"></span>
-            <h1 id="table-heading" tabindex="-1">Choose your cards</h1>
-            <p id="table-question" class="table-question"></p>
-          </div>
-          <div class="reading-board">
-            <p id="reading-status" role="status" class="muted"></p>
-            <div
-              id="reading"
-              class="reading consultation-slots"
-              aria-label="Cards in the spread"
-            ></div>
-            <div id="choice-area" class="choice-area hidden">
-              <div
-                id="choice-deck"
-                class="choice-deck"
-                aria-label="Face-down deck"
-              ></div>
-            </div>
-            <div class="reading-controls">
-              <button class="secondary" id="auto-draw" disabled>
-                Choose randomly</button
-              ><button class="secondary" id="reveal-next" disabled>
-                Reveal next</button
-              ><button class="secondary" id="reveal-all" disabled>
-                Reveal all
-              </button>
-            </div>
-          </div>
-          <article
-            id="reading-result"
-            class="reading-result hidden"
-            aria-live="polite"
-          ></article>
-          <div id="reading-finish" class="reading-finish hidden">
-            <button type="button" class="primary" id="restart-consult">
-              New reading</button
-            ><a class="secondary" href="#baraja">Explore the deck</a>
-          </div>
-        </section>
-        <select hidden id="reading-topic" aria-label="Reflection topic">
-          <option value="personal">Personal reflection</option>
-          <option value="proyectos">Projects and ideas</option>
-          <option value="vinculos">Relationships and community</option>
-          <option value="cambios">Everyday changes and decisions</option>
-        </select>
-      </section>
-      <section id="guia" class="page hidden">
-        <span class="eyebrow">Guidebook</span>
-        <h1>How to read the Oracle</h1>
-        <a
-          class="secondary"
-          href="../Iradya%27s%20Oracle.pdf"
-          target="_blank"
-          rel="noopener"
-          >Open guidebook (PDF)</a
-        >
-        <div class="guide">
-          <article>
-            <h2>One path</h2>
-            <p>
-              The 22 cards form a whole: the Moon sets the rhythm, the elements
-              provide substance, water traces life, and the Stars and Astral
-              open a symbolic dimension of the inner universe.
-            </p>
-            <h2>The reading</h2>
-            <p>
-              Ask an open question. Observe the illustration first, then read
-              its meaning, light, shadow and question. No fixed order is
-              required; a reversed card can be read upright.
-            </p>
-            <h2>Preparation</h2>
-            <p>
-              Find a quiet place. If you wish, write an intention before
-              beginning. All rituals are optional and symbolic; no oils, plants
-              or candles are required.
-            </p>
-          </article>
-          <article>
-            <h2>The spreads</h2>
-            <h3>One card</h3>
-            <p>One question to reflect on throughout the day.</p>
-            <h3>Three cards</h3>
-            <p>
-              Past, present and future possibilities if you continue on your
-              current path.
-            </p>
-            <h3>Four moons</h3>
-            <p>What emerges, grows, is revealed and what you can release.</p>
-            <h3>The cross</h3>
-            <p>
-              Current state, outer world, thoughts, actions and the meaning of
-              the situation.
-            </p>
-            <p class="muted">
-              Correspondences are symbols, not predictions or health
-              instructions. They do not replace medical, psychological or
-              professional advice.
-            </p>
-          </article>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="footer-brand">
-        <a href="https://www.iradyamusic.com/" aria-label="Iradya Music"
-          ><img src="../assets/logo.webp" alt="Iradya"
-        /></a>
-        <p>Iradya's Oracle · Author: Iradya · © 2026</p>
-      </div>
-      <div class="footer-notice">
-        <p>
-          Iradya's Oracle is an independent artistic project dedicated to
-          symbolism, self-discovery and personal reflection.
-        </p>
-        <p>
-          Readings and correspondences do not predict events or constitute
-          diagnosis, treatment, or medical, psychological, legal, financial or
-          professional advice. Personal decisions require reliable information
-          and professional support when appropriate.
-        </p>
-        <p>
-          The application does not request names, email addresses or phone
-          numbers. Questions and spreads are processed in your browser and are
-          neither stored nor transmitted by the application. It does not use its
-          own tracking cookies.
-        </p>
-      </div>
-    </footer>
-    <dialog id="detail" aria-labelledby="detail-title">
-      <div class="dialog-top">
-        <button
-          class="icon-button"
-          id="close-detail"
-          aria-label="Close card guide"
-        >
-          ✕
-        </button>
-      </div>
-      <div class="detail-layout">
-        <div id="detail-art" class="detail-art"></div>
-        <article id="detail-body"></article>
-      </div>
-      <div class="dialog-nav">
-        <button class="secondary" id="prev-detail">Previous card</button
-        ><button class="secondary" id="next-detail">Next card</button>
-      </div>
-    </dialog>
-    <noscript
-      ><p style="padding: 1em; text-align: center">
-        Enable JavaScript to explore the cards and draw a spread.
-      </p></noscript
-    >
-  </body>
-</html>
+  <script src="./data.js" defer></script>
+  <script src="./motor.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="#inicio" aria-label="Iradya&#x27;s Oracle, home"><span>Oracle by</span><img src="../assets/logo.webp" alt="Iradya"></a><nav aria-label="Main"><a href="#inicio" data-nav="inicio">Home</a><a href="#baraja" data-nav="baraja">Deck</a><a href="#tiradas" data-nav="tiradas">Spreads</a><a href="#guia" data-nav="guia">Guide</a><a href="https://www.iradyamusic.com/">About me</a><a class="language-switch" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a></nav></header>
+<main id="main">
+<section id="inicio" class="page home">
+ <div class="hero consultation-landing">
+  <div class="hero-copy">
+   <h1>Oracle by<span class="hero-logo"><img src="../assets/logo.webp" alt="Iradya"></span></h1>
+   <p class="hero-statement">A moment to look within.</p>
+   <p>22 cards inspired by nature, the cycles of life and the Pleiades.</p>
+   <div class="hero-art" aria-label="Oracle illustrations"><img class="hero-card" alt="Full Moon" src="../assets/cards-en/luna-llena.webp" width="495" height="1086"><img class="hero-card" alt="Life" src="../assets/cards-en/vida.webp" width="495" height="1086"><img class="hero-card" alt="Stars" src="../assets/cards-en/estrellas.webp" width="495" height="1086"></div>
+  </div>
+  <section class="landing-topics" aria-labelledby="landing-topic-heading">
+   <span class="eyebrow">Start your reading</span><h2 id="landing-topic-heading">What would you like to explore?</h2><p>Choose a topic to begin.</p>
+   <div class="topic-grid">
+   <button type="button" class="topic-option" data-topic="personal"><span class="topic-mark" aria-hidden="true">☾</span><span><strong>Inner world</strong><small>Emotions, ideas and self-discovery.</small></span><span aria-hidden="true">→</span></button>
+   <button type="button" class="topic-option" data-topic="proyectos"><span class="topic-mark" aria-hidden="true">✦</span><span><strong>Projects and creativity</strong><small>Ideas, goals and new beginnings.</small></span><span aria-hidden="true">→</span></button>
+   <button type="button" class="topic-option" data-topic="vinculos"><span class="topic-mark" aria-hidden="true">◇</span><span><strong>Relationships and community</strong><small>Communication, belonging and boundaries.</small></span><span aria-hidden="true">→</span></button>
+   <button type="button" class="topic-option" data-topic="cambios"><span class="topic-mark" aria-hidden="true">↗</span><span><strong>Change and decisions</strong><small>Transitions and everyday choices.</small></span><span aria-hidden="true">→</span></button>
+  </div>
+   <p class="muted note">A reflective experience, without predictions or personal data.</p>
+  </section>
+ </div>
+</section>
+<section id="baraja" class="page hidden"><div class="section-head"><div><span class="eyebrow">Iradya's Oracle</span><h1>The 22 cards</h1><p>Select a card to read its full guide.</p></div></div><div class="search-bar"><label for="search">Find a card</label><input id="search" type="search" placeholder="Name, meaning or keyword…" autocomplete="off"><span id="count" aria-live="polite"></span></div><div class="deck-grid" id="deck"></div><p class="empty hidden" id="empty">No matches. Try another word.</p></section>
+<section id="tiradas" class="page consultation hidden">
+ <div class="consult-top"><button type="button" class="back-button" id="consult-back" aria-label="Go back to the previous step">← Back</button><div class="consult-progress" aria-label="Reading progress"><span data-progress="0">Topic</span><span data-progress="1">Question</span><span data-progress="2">Spread</span><span data-progress="3">Cards</span><span data-progress="4">Reading</span></div></div>
+ <section id="consult-topic" class="consult-panel" aria-labelledby="topic-heading">
+  <h1 id="topic-heading" tabindex="-1">What would you like to explore?</h1><p>Choose a topic to guide your reflection.</p>
+  <div class="topic-grid">
+   <button type="button" class="topic-option" data-topic="personal"><span class="topic-mark" aria-hidden="true">☾</span><span><strong>Inner world</strong><small>Emotions, ideas and self-discovery.</small></span><span aria-hidden="true">→</span></button>
+   <button type="button" class="topic-option" data-topic="proyectos"><span class="topic-mark" aria-hidden="true">✦</span><span><strong>Projects and creativity</strong><small>Ideas, goals and new beginnings.</small></span><span aria-hidden="true">→</span></button>
+   <button type="button" class="topic-option" data-topic="vinculos"><span class="topic-mark" aria-hidden="true">◇</span><span><strong>Relationships and community</strong><small>Communication, belonging and boundaries.</small></span><span aria-hidden="true">→</span></button>
+   <button type="button" class="topic-option" data-topic="cambios"><span class="topic-mark" aria-hidden="true">↗</span><span><strong>Change and decisions</strong><small>Transitions and everyday choices.</small></span><span aria-hidden="true">→</span></button>
+  </div>
+ </section>
+ <section id="consult-question" class="consult-panel hidden" aria-labelledby="question-heading">
+  <span class="eyebrow" id="topic-label"></span><h1 id="question-heading" tabindex="-1">Ask your question</h1><p>Choose a suggestion or write your own.</p>
+  <div class="suggestions" id="question-suggestions"></div>
+  <div class="question-panel"><label for="reading-question">Your question (optional)</label><textarea id="reading-question" rows="3" maxlength="300" placeholder="What would I like to understand better?"></textarea><p class="muted note">We do not save or send your question. It guides reflection, not the random draw.</p></div>
+  <p id="question-notice" role="status" class="muted"></p>
+  <button type="button" class="primary full-action" id="continue-question">Continue →</button>
+ </section>
+ <section id="consult-spread" class="consult-panel hidden" aria-labelledby="spread-heading">
+  <h1 id="spread-heading" tabindex="-1">Choose your spread</h1><p>More cards offer more perspectives to consider.</p>
+  <div class="spread-options" id="spreads"></div>
+  <p id="spread-note" class="muted"></p><button type="button" class="primary full-action" id="shuffle">Shuffle cards →</button>
+ </section>
+ <section id="consult-table" class="consult-table hidden" aria-labelledby="table-heading">
+  <div class="table-heading"><span class="eyebrow" id="table-topic"></span><h1 id="table-heading" tabindex="-1">Choose your cards</h1><p id="table-question" class="table-question"></p></div>
+  <div class="reading-board"><p id="reading-status" role="status" class="muted"></p>
+   <div id="reading" class="reading consultation-slots" aria-label="Cards in the spread"></div>
+   <div id="choice-area" class="choice-area hidden"><div id="choice-deck" class="choice-deck" aria-label="Face-down deck"></div></div>
+   <div class="reading-controls"><button class="secondary" id="auto-draw" disabled>Choose randomly</button><button class="secondary" id="reveal-next" disabled>Reveal next</button><button class="secondary" id="reveal-all" disabled>Reveal all</button></div>
+  </div>
+  <article id="reading-result" class="reading-result hidden" aria-live="polite"></article>
+  <div id="reading-finish" class="reading-finish hidden"><button type="button" class="primary" id="restart-consult">New reading</button><a class="secondary" href="#baraja">Explore the deck</a></div>
+ </section>
+ <select hidden id="reading-topic" aria-label="Reflection topic"><option value="personal">Personal reflection</option><option value="proyectos">Projects and ideas</option><option value="vinculos">Relationships and community</option><option value="cambios">Everyday changes and decisions</option></select>
+</section>
+<section id="guia" class="page hidden"><span class="eyebrow">Guidebook</span><h1>How to read the Oracle</h1><a class="secondary" href="../Iradya%27s%20Oracle.pdf" target="_blank" rel="noopener">Open guidebook (PDF)</a><div class="guide"><article><h2>One path</h2><p>The 22 cards form a whole: the Moon sets the rhythm, the elements provide substance, water traces life, and the Stars and Astral open a symbolic dimension of the inner universe.</p><h2>The reading</h2><p>Ask an open question. Observe the illustration first, then read its meaning, light, shadow and question. No fixed order is required; a reversed card can be read upright.</p><h2>Preparation</h2><p>Find a quiet place. If you wish, write an intention before beginning. All rituals are optional and symbolic; no oils, plants or candles are required.</p></article><article><h2>The spreads</h2><h3>One card</h3><p>One question to reflect on throughout the day.</p><h3>Three cards</h3><p>Past, present and future possibilities if you continue on your current path.</p><h3>Four moons</h3><p>What emerges, grows, is revealed and what you can release.</p><h3>The cross</h3><p>Current state, outer world, thoughts, actions and the meaning of the situation.</p><p class="muted">Correspondences are symbols, not predictions or health instructions. They do not replace medical, psychological or professional advice.</p></article></div></section>
+</main>
+<footer class="site-footer"><div class="footer-brand"><a href="https://www.iradyamusic.com/" aria-label="Iradya Music"><img src="../assets/logo.webp" alt="Iradya"></a><p>Iradya's Oracle · Author: Iradya · © 2026</p></div><div class="footer-notice"><p>Iradya's Oracle is an independent artistic project dedicated to symbolism, self-discovery and personal reflection.</p><p>Readings and correspondences do not predict events or constitute diagnosis, treatment, or medical, psychological, legal, financial or professional advice. Personal decisions require reliable information and professional support when appropriate.</p><p>The application does not request names, email addresses or phone numbers. Questions and spreads are processed in your browser and are neither stored nor transmitted by the application. It does not use its own tracking cookies.</p></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><div id="detail-sharing"></div><span class="dialog-divider" aria-hidden="true"></span><button class="icon-button" id="close-detail" type="button" title="Close" aria-label="Close card guide">✕</button></div><div class="detail-layout"><div id="detail-art" class="detail-art"></div><article id="detail-body"></article></div><div class="dialog-nav"><button class="secondary" id="prev-detail">Previous card</button><button class="secondary" id="next-detail">Next card</button></div></dialog>
+<noscript><p style="padding:1em;text-align:center">Enable JavaScript to explore the cards and draw a spread.</p></noscript>
+
+
+</body></html>

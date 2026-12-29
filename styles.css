@@ -141,3 +141,49 @@ dialog{width:min(1000px,93vw);max-height:90dvh;background:#17192b;color:var(--pa
 
 .card-sharing{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}.card-sharing .secondary{min-height:42px;padding:8px 12px;font-size:13px}.share-status{display:block;width:100%;color:var(--gold);font-size:13px}.language-switch{border:1px solid var(--gold)!important;border-radius:20px;padding:5px 12px!important;color:var(--gold)!important}.site-header nav{flex-wrap:wrap;gap:12px 20px}
 @media(max-width:720px){.site-header nav{gap:2px 12px;font-size:13px}.site-header nav a{white-space:nowrap}}
+
+/* Compact always-visible card sharing toolbar. */
+#detail .dialog-top{position:sticky;top:-12px;z-index:5;align-items:center;justify-content:flex-end;gap:10px;background:#17192b;padding:10px 0 13px;margin-top:-4px;border-bottom:1px solid #80698466}
+#detail-sharing{min-width:0}
+.card-sharing--compact{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;margin:0;position:relative}
+.share-icon,#detail .dialog-top .icon-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border:1px solid #806984;border-radius:50%;background:#39283f;color:var(--gold);padding:0;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.share-icon:hover,.share-icon:focus-visible{border-color:var(--gold);background:#50364f;color:#f4ddae}
+.share-icon:focus-visible,#detail .dialog-top .icon-button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#detail .dialog-top .icon-button{color:var(--pale);background:transparent;border-color:transparent;font-size:22px}
+#detail .dialog-top .icon-button:hover{background:#39283f;border-color:#806984}
+.dialog-divider{height:26px;width:1px;background:#806984;flex:none}
+.card-sharing--compact .share-status{position:absolute;right:0;top:calc(100% + 9px);width:max-content;max-width:240px;padding:8px 12px;background:#39283f;border:1px solid #806984;border-radius:8px;box-shadow:0 4px 15px #0007;z-index:6}
+.card-sharing--compact .share-status:empty{display:none}
+#detail .detail-art{top:82px}
+@media(max-width:720px){#detail{padding-inline:12px}#detail .dialog-top{gap:6px}.card-sharing--compact{gap:6px}.share-icon,#detail .dialog-top .icon-button{width:40px;height:40px}}
+@media(max-width:365px){#detail .dialog-top{gap:4px}.card-sharing--compact{gap:4px}.share-icon,#detail .dialog-top .icon-button{width:36px;height:36px}.share-icon svg{width:18px;height:18px}}
+
+
+
+/* One moon-shaped share trigger; actions unfold in a horizontal strip. */
+#detail-sharing{flex:1;display:flex;justify-content:flex-end;min-width:0}
+.share-menu{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:8px;width:max-content;max-width:100%;position:relative;margin:14px 0 2px auto}
+.card-sharing--compact.share-menu{margin:0 0 0 auto}
+.share-trigger{box-sizing:border-box;list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--gold);cursor:pointer;flex:none}
+.share-trigger::-webkit-details-marker{display:none}
+.share-trigger::marker{content:""}
+.share-trigger:hover,.share-menu[open]>.share-trigger{background:#50364f;color:#f4ddae}
+.share-trigger:focus-visible,.share-menu-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.share-menu:not([open])>.share-popover{display:none}
+.share-popover{min-width:0;position:relative}
+.share-network-grid{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.share-menu-item{width:40px;height:40px;background:#50364f;border-color:#a18aa7;color:#f2daaa}
+.share-menu-item:hover{background:#6c4870;border-color:var(--gold);color:#fff0d1}
+.share-menu[open] .share-network-grid{animation:share-unfold .18s ease-out}
+@keyframes share-unfold{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+.share-menu .share-status{box-sizing:border-box;position:absolute;right:0;top:calc(100% + 8px);width:max-content;max-width:min(260px,75vw);padding:8px 12px;background:#39283f;border:1px solid #806984;border-radius:8px;box-shadow:0 4px 15px #0007;z-index:7;line-height:1.4}
+.share-menu .share-status:empty{display:none}
+@media(max-width:560px){
+ #detail .dialog-top{align-items:flex-start}
+ .share-menu[open]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;width:100%}
+ .share-menu[open]>.share-trigger{grid-column:2;grid-row:1;justify-self:end}
+ .share-menu[open]>.share-popover{grid-column:1/-1;grid-row:2;justify-self:stretch}
+ .share-network-grid{gap:6px}
+ .share-menu-item{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.share-menu[open] .share-network-grid{animation:none}}
