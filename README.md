@@ -36,3 +36,9 @@ Tipografías: Caveat y Lato (SIL Open Font License; licencias en assets/fonts).
 El tema se elige en la portada. La consulta continúa con una pregunta opcional, la modalidad de tirada, la elección manual o automática de cartas y la lectura progresiva. La baraja y el libro siguen disponibles desde el menú. El pie de página explica los límites de las lecturas y el procesamiento local de las preguntas.
 
 Cada carta cuenta con un mensaje reflexivo en segunda persona, tanto en su ficha como en las tiradas y el libro.
+
+## Bilingual edition / Edición bilingüe
+- Español: página raíz. English: /en/. El selector ES/EN conserva la sección o carta cuando es posible; no transfiere preguntas ni tiradas.
+- Each card has a public share page with Open Graph preview and a downloadable 1080 × 1920 JPEG with its message. Native sharing depends on browser/device; use Download image and Copy link as fallbacks.
+- Compartir únicamente envía el nombre, mensaje fijo y enlace público de una carta, nunca la pregunta ni el resultado completo. Las redes externas tienen sus propias políticas.
+- Ambos libros PDF están incluidos. Publica el ZIP completo, incluidas las rutas en/, cards/ y assets/.

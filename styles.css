@@ -138,3 +138,6 @@ dialog{width:min(1000px,93vw);max-height:90dvh;background:#17192b;color:var(--pa
 
 /* Mensaje de la carta: lectura en segunda persona. */
 .card-message{background:#50364f80;border-left:2px solid var(--gold);border-radius:4px;padding:14px 18px;margin:16px 0 20px}.card-message h3,.card-message h4{font:700 27px/1.1 var(--display);color:var(--gold);margin:0 0 8px}.card-message p{color:var(--pale);margin:0;line-height:1.65}
+
+.card-sharing{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}.card-sharing .secondary{min-height:42px;padding:8px 12px;font-size:13px}.share-status{display:block;width:100%;color:var(--gold);font-size:13px}.language-switch{border:1px solid var(--gold)!important;border-radius:20px;padding:5px 12px!important;color:var(--gold)!important}.site-header nav{flex-wrap:wrap;gap:12px 20px}
+@media(max-width:720px){.site-header nav{gap:2px 12px;font-size:13px}.site-header nav a{white-space:nowrap}}

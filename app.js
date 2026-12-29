@@ -24,11 +24,11 @@ function renderDeck(){
  $('deck').innerHTML=filtered.map(c=>cardButton(c)).join('');
  $('count').textContent=filtered.length+' de '+cards.length+' cartas';$('empty').classList.toggle('hidden',filtered.length>0);
 }
-function navigate(){let id=location.hash.slice(1);if(!pages.includes(id))id='inicio';for(const p of pages)$(p).classList.toggle('hidden',p!==id);document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===id);if(a.dataset.nav===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+function navigate(){let id=location.hash.slice(1);const shared=id.startsWith('carta-')?id.slice(6):null;if(shared)id='baraja';if(!pages.includes(id))id='inicio';for(const p of pages)$(p).classList.toggle('hidden',p!==id);document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===id);if(a.dataset.nav===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);if(shared)provided(shared)}
 function detail(index){
  if(!cards[index])return;current=index;const c=cards[index];
  $('detail-art').innerHTML=face(c.sprite,c.name);
- $('detail-body').innerHTML='<h2 id="detail-title">'+esc(c.name)+'</h2><p class="meaning">'+esc(c.significado)+'</p><p>'+esc(c.descripción)+'</p><section class="card-message"><h3>Mensaje de la carta</h3><p>'+esc(c.mensaje)+'</p></section><blockquote class="quote">'+esc(c.quote)+'</blockquote><div class="meta">'+[['Arcano',c.arcano],['Aceite',c.aceite],['Planta',c.planta],['Cristal',c.cristal]].map(([k,v])=>'<div><span>'+esc(k)+'</span>'+esc(v)+'</div>').join('')+'</div>'+[['Luz',c.luz],['Sombra',c.sombra],['Pregunta',c.pregunta],['Práctica simbólica',c.ritual]].map(([k,v])=>'<p class="detail-section"><strong>'+esc(k)+':</strong> '+esc(v)+'</p>').join('')+'<p class="reflection">Las correspondencias se ofrecen como símbolos, no como indicaciones de uso o predicciones.</p>';
+ $('detail-body').innerHTML='<h2 id="detail-title">'+esc(c.name)+'</h2><p class="meaning">'+esc(c.significado)+'</p><p>'+esc(c.descripción)+'</p><section class="card-message"><h3>Mensaje de la carta</h3><p>'+esc(c.mensaje)+'</p>'+shareControls(c.id)+'</section><blockquote class="quote">'+esc(c.quote)+'</blockquote><div class="meta">'+[['Arcano',c.arcano],['Aceite',c.aceite],['Planta',c.planta],['Cristal',c.cristal]].map(([k,v])=>'<div><span>'+esc(k)+'</span>'+esc(v)+'</div>').join('')+'</div>'+[['Luz',c.luz],['Sombra',c.sombra],['Pregunta',c.pregunta],['Práctica simbólica',c.ritual]].map(([k,v])=>'<p class="detail-section"><strong>'+esc(k)+':</strong> '+esc(v)+'</p>').join('')+'<p class="reflection">Las correspondencias se ofrecen como símbolos, no como indicaciones de uso o predicciones.</p>';
  $('prev-detail').disabled=index===0;$('next-detail').disabled=index===cards.length-1;
  const d=$('detail');if(!d.open){priorFocus=document.activeElement;d.showModal();$('close-detail').focus()}d.scrollTop=0;
 }
@@ -109,9 +109,11 @@ function renderReading(){
  const result=motor.interpret(reading,classification);
  $('reading-result').classList.toggle('hidden',!result);
  if(result&&consultStep===3)showConsultStep(4,false);
- $('reading-result').innerHTML=result?'<h2>Tu lectura simbólica</h2>'+(result.intro?'<p class="muted">'+esc(result.intro)+'</p>':'')+result.parts.map(p=>'<section class="interpretation-part"><h3>'+esc(p.title)+'</h3><p>'+esc(p.position)+' <strong>'+esc(p.meaning)+'</strong>.</p><section class="card-message"><h4>Mensaje de la carta</h4><p>'+esc(p.message)+'</p></section><p><strong>Luz:</strong> '+esc(p.light)+'</p><p><strong>Sombra:</strong> '+esc(p.shadow)+'</p><p>'+esc(p.question)+'</p></section>').join('')+'<h3>Las cartas en conjunto</h3>'+result.connections.map(t=>'<p>'+esc(t)+'</p>').join('')+'<p>'+esc(result.synthesis)+'</p><p><strong>Pregunta final:</strong> '+esc(result.prompt)+'</p><p class="muted">Esta lectura es una invitación a reflexionar, no una predicción ni una decisión por ti.</p>':''; 
+ $('reading-result').innerHTML=result?'<h2>Tu lectura simbólica</h2>'+(result.intro?'<p class="muted">'+esc(result.intro)+'</p>':'')+result.parts.map(p=>'<section class="interpretation-part"><h3>'+esc(p.title)+'</h3><p>'+esc(p.position)+' <strong>'+esc(p.meaning)+'</strong>.</p><section class="card-message"><h4>Mensaje de la carta</h4><p>'+esc(p.message)+'</p>'+shareControls(p.id)+'</section><p><strong>Luz:</strong> '+esc(p.light)+'</p><p><strong>Sombra:</strong> '+esc(p.shadow)+'</p><p>'+esc(p.question)+'</p></section>').join('')+'<h3>Las cartas en conjunto</h3>'+result.connections.map(t=>'<p>'+esc(t)+'</p>').join('')+'<p>'+esc(result.synthesis)+'</p><p><strong>Pregunta final:</strong> '+esc(result.prompt)+'</p><p class="muted">Esta lectura es una invitación a reflexionar, no una predicción ni una decisión por ti.</p>':''; 
 }
 document.addEventListener('click',event=>{
+ const share=event.target.closest('[data-share]');if(share){shareCard(share.dataset.share,share);return}
+ const copy=event.target.closest('[data-copy-card]');if(copy){copyCard(copy.dataset.copyCard,copy);return}
  const t=event.target.closest('[data-topic]');if(t){startTopic(t.dataset.topic);return}
  const q=event.target.closest('[data-question]');if(q){const topic=topics[$('reading-topic').value];if(topic){$('reading-question').value=topic.questions[Number(q.dataset.question)]||'';advanceQuestion()}return}
  const c=event.target.closest('[data-card]');if(c){provided(c.dataset.card);return}
@@ -131,8 +133,33 @@ $('reveal-all').addEventListener('click',()=>{if(!reading.every(r=>r.c))return;r
 $('reading-question').addEventListener('input',()=>{resetReading();$('question-notice').textContent=''});$('reading-topic').addEventListener('change',resetReading);
 $('close-detail').addEventListener('click',()=>$('detail').close());
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
-$('detail').addEventListener('close',()=>priorFocus?.focus());
+$('detail').addEventListener('close',()=>{priorFocus?.focus();if(location.hash.startsWith('#carta-'))location.hash='baraja'});
 $('prev-detail').addEventListener('click',()=>detail(current-1));
 $('next-detail').addEventListener('click',()=>detail(current+1));
 window.addEventListener('hashchange',navigate);
+document.querySelectorAll('.language-switch').forEach(a=>a.addEventListener('click',()=>{const h=location.hash;const id=$('detail').open?cards[current]?.id:null;const dest=isEnglish()?'../':'./en/';a.href=dest+(id?'#carta-'+id:(h==='#tiradas'?'#inicio':h||'#inicio'))}));
+
+
+const isEnglish=()=>document.documentElement?.lang==='en';
+function shareInfo(id){
+ const c=cards.find(c=>c.id===id);if(!c)return null;
+ const lang=isEnglish()?'en':'es';
+ return {c,lang,url:'https://oraculo.iradyamusic.com/'+(lang==='en'?'en/':'')+'cards/'+id+'/',image:(lang==='en'?'../':'./')+'assets/share-'+lang+'/'+id+'.jpg',title:c.name+' · '+(lang==='en'?"Iradya's Oracle":'Oráculo de Iradya')};
+}
+function shareControls(id){
+ const x=shareInfo(id);if(!x)return '';
+ const en=x.lang==='en';
+ return '<div class="card-sharing"><button type="button" class="secondary" data-share="'+id+'">'+(en?'Share card':'Compartir carta')+'</button><a class="secondary" href="'+x.image+'" download="Iradya-'+id+'.jpg">'+(en?'Download image':'Descargar imagen')+'</a><button type="button" class="secondary" data-copy-card="'+id+'">'+(en?'Copy link':'Copiar enlace')+'</button><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(x.title+'\n'+x.c.mensaje+'\n'+x.url)+'">WhatsApp</a><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(x.url)+'">Facebook</a><span class="share-status" role="status" aria-live="polite"></span></div>';
+}
+function shareStatus(button,text){const status=button.closest('.card-sharing')?.querySelector('.share-status');if(status)status.textContent=text}
+async function copyCard(id,button){const x=shareInfo(id);if(!x)return;try{await navigator.clipboard.writeText(x.url);shareStatus(button,isEnglish()?'Link copied.':'Enlace copiado.')}catch{window.prompt(isEnglish()?'Copy this link:':'Copia este enlace:',x.url)}}
+async function shareCard(id,button){const x=shareInfo(id);if(!x)return;const base={title:x.title,text:x.c.mensaje+'\n'+x.url};
+ if(!navigator.share){await copyCard(id,button);return}
+ try{
+  let file=null;try{const response=await fetch(x.image);if(response.ok)file=new File([await response.blob()],'Iradya-'+id+'.jpg',{type:'image/jpeg'});}catch{}
+  if(file&&navigator.canShare?.({files:[file]})){await navigator.share({...base,files:[file]});return}
+  await navigator.share({...base,url:x.url});
+ }catch(e){if(e.name!=='AbortError')shareStatus(button,isEnglish()?'Use Download image or Copy link to share.':'Usa Descargar imagen o Copiar enlace para compartir.')}
+}
+
 renderDeck();renderSpreads();renderReading();showConsultStep(0,false);navigate();
